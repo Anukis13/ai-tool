@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generator Descrieri Produse</title>
+</head>
+<body>
+  <h2>AI Generator</h2>
+
+  <textarea id="prompt" rows="5" cols="50" placeholder="parfum de lux, cremă hidratantă, tricou sport"></textarea>
+  <br><br>
+
+  <button onclick="generate()">Generează</button>
+
+  <h3>Răspuns:</h3>
+  <div id="output"></div>
+
+  <script>
+    async function generate() {
+      const prompt = document.getElementById("prompt").value;
+
+      const res = await fetch("http://localhost:3000/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ prompt })
+      });
+
+      const data = await res.json();
+      document.getElementById("output").innerText = data.text;
+    }
+  </script>
+</body>
+</html>
